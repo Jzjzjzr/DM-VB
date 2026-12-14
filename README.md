@@ -2,7 +2,9 @@
 
 Code for **Mixture-of-Experts Diffusion Models for Adaptive Massive MIMO Channel Estimation via Variational Bayesian Inference**.
 
-Zhuorui Jiang, Jun Fang, Boyu Ning, Hongbin Li, and Ying-Chang Liang. [IEEE](https://ieeexplore.ieee.org/document/11770252/)
+Zhuorui Jiang, Jun Fang, Boyu Ning, Hongbin Li, and Ying-Chang Liang. 
+
+[[IEEE](https://ieeexplore.ieee.org/document/11770252/)]
 
 DM-VB combines a library of pretrained diffusion experts with variational Bayesian inference to jointly estimate the MIMO channel and the expert responsibilities. Each expert learns a particular propagation environment, allowing inference to adapt to different channel distributions, including environments with imbalanced training data.
 
