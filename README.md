@@ -104,7 +104,7 @@ The demo uses 64 transmit antennas, 16 receive antennas, and 32 unit-power QPSK 
 
 Each expert uses 100 diffusion steps. The VB loop runs for 2 to 15 iterations and stops when the mean absolute change in expert responsibilities falls below `1e-2`.
 
-**Posterior sampling.** Following the **DM T100-Enhanced** strategy in [*Generative Diffusion Models for High Dimensional Channel Estimation*](https://arxiv.org/pdf/2408.10501#page=8), we refine the channel estimate through multiple guided updates at each timestep in the final stage of reverse diffusion. To ensure a fair comparison, we used the same enhanced sampling strategy to obtain the results reported for both Standard DM and DM-VB in our paper.
+Following the **DM T100-Enhanced** strategy in [*Generative Diffusion Models for High Dimensional Channel Estimation*](https://arxiv.org/pdf/2408.10501#page=8), we refine the channel estimate through multiple guided updates at each timestep in the final stage of reverse diffusion. To ensure a fair comparison, we used the same enhanced sampling strategy to obtain the results reported for both Standard DM and DM-VB in our paper.
 
 Keep the default batch size of 100 when comparing runs. The estimator updates a shared Dirichlet distribution within each batch, so changing the batch size may affect the estimates. NumPy uses seed 777 for pilots and observation noise. PyTorch sampling is unseeded by default, so results can vary across runs.
 
