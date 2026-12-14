@@ -177,7 +177,7 @@ def main():
     use_fixed_gen_noise = True
     use_ray = False
     save_mode = 'best'  # save the checkpoint with the lowest validation loss
-    dir_result = path.join(cwd, 'results')
+    dir_result = path.join(cwd, 'experts')
     timestamp = utils.get_timestamp()
     dir_result = path.join(dir_result, timestamp)
 
@@ -209,7 +209,7 @@ def main():
     # instantiate CNN, DiffusionModel and Trainer
     cnn = CNN(**cnn_dict)
     diffusion_model = DiffusionModel(cnn, **diff_model_dict)
-    # diffusion_model.load_state_dict(torch.load('./results/gaussian_channel_mix/train_models/model-99.pt', weights_only=False, map_location=device)['model'])
+    # diffusion_model.load_state_dict(torch.load('./experts/gaussian_channel_mix/train_models/model-99.pt', weights_only=False, map_location=device)['model'])
     trainer = Trainer(diffusion_model, data_train, data_val, **trainer_dict)
 
 
@@ -270,8 +270,8 @@ def main():
     params['downsamp_fac'] = downsamp_fac
 
     # params['seed'] = seed
-    os.makedirs('./results/dm_est/', exist_ok=True)
-    file_name = f'./results/dm_est/{date_time}_{ch_type}_dim={n_dim}x{n_dim2}_valdata={num_val_samples}_' \
+    os.makedirs('./experts/dm_est/', exist_ok=True)
+    file_name = f'./experts/dm_est/{date_time}_{ch_type}_dim={n_dim}x{n_dim2}_valdata={num_val_samples}_' \
                 f'T={num_timesteps}_params.csv'
     with open(file_name, 'w') as csv_file:
         writer = csv.writer(csv_file)
@@ -279,7 +279,7 @@ def main():
            writer.writerow([key, value])
 
 
-    file_name = f'./results/dm_est/{date_time}_{ch_type}_dim={n_dim}x{n_dim2}_valdata={num_val_samples}_' \
+    file_name = f'./experts/dm_est/{date_time}_{ch_type}_dim={n_dim}x{n_dim2}_valdata={num_val_samples}_' \
                 f'T={num_timesteps}_loss.png'
     plt.figure()
     # Trainer stores the initial validation loss at index 0 in both lists.

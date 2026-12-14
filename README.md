@@ -32,10 +32,10 @@ The supplied expert libraries correspond to the two imbalanced training settings
 | CDL-A scarce | `CDL_A_1K`, `CDL_B_10K`, `CDL_C_10K`, `CDL_D_10K` | 1,000 / 10,000 / 10,000 / 10,000 |
 | CDL-D scarce | `CDL_A_10K`, `CDL_B_10K`, `CDL_C_10K`, `CDL_D_1K` | 10,000 / 10,000 / 10,000 / 1,000 |
 
-Each expert directory under [`results/`](results/) contains its architecture and diffusion configuration, together with a pretrained checkpoint.
+Each expert directory under [`experts/`](experts/) contains its architecture and diffusion configuration, together with a pretrained checkpoint.
 
 ```text
-results/<expert_name>/
+experts/<expert_name>/
     sim_params.json
     train_models/
         model-<checkpoint>.pt
@@ -43,7 +43,7 @@ results/<expert_name>/
 
 The inference script reconstructs each model from `sim_params.json`. Keep one checkpoint in each `train_models/` directory because the loader selects the last `.pt` file in directory listing order.
 
-The directories `results/CDL_ABCD_A1K/` and `results/CDL_ABCD_D1K/` additionally contain pooled-data diffusion models for the corresponding imbalanced settings, each trained on 31,000 samples in total.
+The directories `experts/CDL_ABCD_A1K/` and `experts/CDL_ABCD_D1K/` additionally contain pooled-data diffusion models for the corresponding imbalanced settings, each trained on 31,000 samples in total.
 
 The [CDL-A](sample_data/CDL-A_Nt64_Nr16_ULA0.50_seed999_test.mat) and [CDL-D](sample_data/CDL-D_Nt64_Nr16_ULA0.50_seed999_test.mat) test files are included under `sample_data/`.
 
@@ -78,7 +78,7 @@ python vb_estimation.py --expert_library CDL_A_10K CDL_B_10K CDL_C_10K CDL_D_1K 
 
 ### Command-line options
 
-Use `--device cuda:0` to select a GPU, or `--device cpu` for CPU execution. Use `--expert_root` when the expert directories are stored outside `./results`.
+Use `--device cuda:0` to select a GPU, or `--device cpu` for CPU execution. Use `--expert_root` when the expert directories are stored outside `./experts`.
 
 ```bash
 python vb_estimation.py --help
@@ -89,7 +89,7 @@ python vb_estimation.py --help
 | `--device`, `-d` | `cuda` when available, otherwise `cpu` | Inference device |
 | `--batch_size`, `-b` | `100` | Number of test channels processed together |
 | `--expert_library` | `CDL_A_1K CDL_B_10K CDL_C_10K CDL_D_10K` | Expert directory names under `--expert_root` |
-| `--expert_root` | `./results` | Parent directory of the expert library |
+| `--expert_root` | `./experts` | Parent directory of the expert library |
 | `--test_path` | Supplied CDL-A test MAT file | Test-channel file containing `h_test` |
 
 At each SNR, the script prints the normalized mean squared error (NMSE) in dB and the average responsibility (`rho`) of each expert. A higher responsibility means the estimator assigned more weight to that expert. To save the console output, redirect it to a file.
@@ -172,7 +172,7 @@ Export validation channels as `h_val` and test channels as `h_test`, with the sa
    python diff_cnn.py --device cuda:0
    ```
 
-4. Use the timestamped directory name under `results/` as an entry in `--expert_library`, or copy its `sim_params.json` and `train_models/` into a new named expert directory.
+4. Use the timestamped directory name under `experts/` as an entry in `--expert_library`, or copy its `sim_params.json` and `train_models/` into a new named expert directory.
 
 The script trains a noise-predicting CNN diffusion model and selects the checkpoint with the lowest validation loss. Training uses a batch size of 128, Adam with a learning rate of `1e-4`, and a maximum of 400 epochs with early stopping. Compatible channel shapes and diffusion schedules are required across experts in the same library.
 

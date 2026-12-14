@@ -728,7 +728,7 @@ class Trainer(object):
                  track_mmd: bool = False,
                  use_fixed_gen_noise: bool = True,
                  save_mode: str = 'best',
-                 dir_result: str = '../results',
+                 dir_result: str = '../experts',
                  use_ray: bool = False,
                  complex_data: bool = True,
                  num_min_epochs: int = 1,

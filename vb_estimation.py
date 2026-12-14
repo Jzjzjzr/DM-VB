@@ -263,7 +263,7 @@ def parse_args(argv=None):
         help='Expert directory names under --expert_root, in the order used for rho columns.'
     )
     parser.add_argument(
-        '--expert_root', default='./results', type=str,
+        '--expert_root', default='./experts', type=str,
         help='Directory containing each expert\'s sim_params.json and train_models directory.'
     )
     parser.add_argument(
